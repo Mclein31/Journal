@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "exportedAt": "2026-08-30T09:12:44.120Z",
+  "tasks": [
+    {
+      "id": "mf1a2b3c4d",
+      "completed": false,
+      "createdAt": 1756200000000,
+      "title": "Dentist appointment",
+      "date": "2026-09-02",
+      "time": "14:30",
+      "cat": "health",
+      "pri": "high",
+      "notes": "Bring the insurance card"
+    },
+    {
+      "id": "mf1a2b3c4e",
+      "completed": true,
+      "createdAt": 1756200001000,
+      "title": "Send the project report",
+      "date": "2026-08-28",
+      "time": "09:00",
+      "cat": "work",
+      "pri": "medium",
+      "notes": ""
+    },
+    {
+      "id": "mf1a2b3c4f",
+      "completed": false,
+      "createdAt": 1756200002000,
+      "title": "Buy watercolor paper",
+      "date": "",
+      "time": "",
+      "cat": "creative",
+      "pri": "low",
+      "notes": "A5, cold press\nCheck the art shop first"
+    },
+    {
+      "id": "mf1a2b3c4g",
+      "completed": false,
+      "createdAt": 1756200003000,
+      "title": "Morning run",
+      "date": "2026-08-28",
+      "time": "07:15",
+      "cat": "health",
+      "pri": "medium",
+      "notes": ""
+    },
+    {
+      "id": "mf1a2b3c4h",
+      "completed": false,
+      "createdAt": 1756200004000,
+      "title": "Call grandma",
+      "date": "2026-09-02",
+      "time": "",
+      "cat": "social",
+      "pri": "medium",
+      "notes": ""
+    }
+  ],
+  "journals": [
+    {
+      "id": "mf2j000001",
+      "title": "First day of autumn",
+      "content": "The air finally smells like leaves.\nMade tea and read for an hour.",
+      "mood": "😊",
+      "date": "Friday, August 28, 2026"
+    },
+    {
+      "id": "mf2j000002",
+      "title": "한강 산책",
+      "content": "Walked by the river with friends. 정말 좋은 하루였어요.",
+      "mood": "🥰",
+      "date": "Saturday, August 29, 2026"
+    },
+    {
+      "id": "mf2j000003",
+      "title": "A very long day",
+      "content": "Today I walked along the river and wrote down everything I noticed, from the herons to the little boats. Today I walked along the river and wrote down everything I noticed, from the herons to the little boats. Today I walked along the river and wrote down everything I noticed, from the herons to the little boats. Today I walked along the river and wrote down everything I noticed, from the herons to the little boats.\n\nToday I walked along the river and wrote down everything I noticed, from the herons to the little boats. Today I walked along the river and wrote down everything I noticed, from the herons to the little boats. Today I walked along the river and wrote down everything I noticed, from the herons to the little boats. Today I walked along the river and wrote down everything I noticed, from the herons to the little boats. Today I walked along the river and wrote down everything I noticed, from the herons to the little boats.\n\nToday I walked along the river and wrote down everything I noticed, from the herons to the little boats. Today I walked along the river and wrote down everything I noticed, from the herons to the little boats. Today I walked along the river and wrote down everything I noticed, from the herons to the little boats. Today I walked along the river and wrote down everything I noticed, from the herons to the little boats. Today I walked along the river and wrote down everything I noticed, from the herons to the little boats. Today I walked along the river and wrote down everything I noticed, from the herons to the little boats.\n\nToday I walked along the river and wrote down everything I noticed, from the herons to the little boats. Today I walked along the river and wrote down everything I noticed, from the herons to the little boats. Today I walked along the river and wrote down everything I noticed, from the herons to the little boats. Today I walked along the river and wrote down everything I noticed, from the herons to the little boats.",
+      "mood": "",
+      "date": "Sunday, August 30, 2026"
+    }
+  ],
+  "prefs": {
+    "theme": "pink",
+    "hFont": "Gaegu",
+    "bFont": "Caveat",
+    "dark": false,
+    "showDone": true,
+    "groupByDate": true,
+    "showOverdue": true,
+    "gv": "clothesline",
+    "bg": "none",
+    "bgUrl": "",
+    "lastTab": "journal",
+    "autoKoOnSave": true
+  },
+  "gallery": [
+    {
+      "id": "mf3g000001",
+      "date": "Aug 27, 2026",
+      "name": "picnic.png"
+    },
+    {
+      "id": "mf3g000002",
+      "date": "Beach day ☀️",
+      "name": "beach.png"
+    },
+    {
+      "id": "mf3g000003",
+      "date": "Aug 29, 2026",
+      "name": "lost.jpg"
+    }
+  ],
+  "photos": {
+    "mf3g000001": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+    "mf3g000002": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+  }
+}

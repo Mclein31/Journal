@@ -3,12 +3,22 @@ type: decisions-log
 title: Jangie's Website — Decisions
 project: Jangie's Website
 tags: [decisions]
-last_updated: 2026-11-16
+last_updated: 2026-11-28
 ---
 
 # Decisions
 
 Newest first. Superseded decisions are kept and marked; the newer, code-verified decision wins.
+
+## 2026-11-28 — v1 import: client-side, additive, idempotent by record ID
+**Decision**: import v1 from its backup file in the browser and add pages to the open book; never replace or merge
+existing pages. A section's blank trailing pages are filled first. Idempotency comes from deterministic element IDs
+derived from the book ID and each v1 record ID, not from a device-local ledger, so it holds on every synced device.
+Photos are content-addressed assets. The whole import is one undo step.
+**Why**: v1 data lives only in v1's own origin storage, so its Export backup file is the one portable source.
+IDs travel with the book snapshot, while a local ledger would let a second device duplicate everything.
+**Not decided here**: Korean title translation stays open for the owner (see "Carried over from v1"); the importer
+copies titles exactly as v1 stored them.
 
 ## 2026-11-16 — Keyboard canvas manipulation and tear-tool alternatives
 **Decision**: Provide full keyboard-only canvas manipulation and a non-destructive keyboard tear

@@ -3,12 +3,33 @@ type: changelog
 title: Jangie's Website — Changelog
 project: Jangie's Website
 tags: [changelog]
-last_updated: 2026-11-16
+last_updated: 2026-11-28
 ---
 
 # Changelog
 
 Newest first. Entries before 2026-11-05 "Production setup and Gmail SMTP configuration" (the v2 frontend build, phases 0–8 and QA passes, plus v1.2.0) are archived verbatim in [archive/CHANGELOG_ARCHIVE.md](archive/CHANGELOG_ARCHIVE.md).
+
+## 2026-11-28 — v1 (My Little World) import
+- New `src/import/v1.ts` (pure): parses the v1 backup (`legacy/app.js` `exportBackup`: `{version:1, tasks, journals,
+  prefs, gallery, photos}`, plus old galleries with inline `src` data URLs) and maps it onto the open book:
+  entries → Journal text pages (date · mood, title, body; long entries continue under "Title (continued)"),
+  tasks → Schedule pages grouped by date (☐/☑, time, category, non-medium priority, notes; undated last),
+  photos → Memories polaroids, two per page, with v1 captions. Blank pages at the end of a section are used first,
+  then whole sheets are added. Renamed sections are matched (Diary, Planner, Gallery…); missing ones are created.
+  v1 heading/body fonts map to bundled fonts. Titles are imported as saved (no translation).
+- Idempotent: element IDs are `v1-<j|t|g>-<hash(bookId, v1 id)>-…`, so a second import (on any synced device) adds
+  nothing; photo assets are content-addressed (`v1-photo-<hash>`) and reused. Results are checked against the
+  server limits and `documentSchema`, so an import always syncs.
+- New `src/import/V1ImportDialog.ts`, opened from Sections → "Import from My Little World…": explains how to export
+  from v1, previews counts (new, already imported, missing photos, sections to create), stores photos through
+  `compressImage`/`putAsset`, then applies the import as one undoable `update('v1:import')`. Unreadable photos are
+  skipped and reported; a failed import removes only the assets it created.
+- Tests: `tests/v1-import.test.mjs` (18 tests) on `tests/fixtures/v1-backup.json`, covering mapping, pagination
+  without lost text, Korean titles, idempotency, re-import of a newer backup, section matching, schema validity,
+  and the dialog through the real store and fake IndexedDB. `npm test` 206/206, `npm run typecheck` and
+  `npm run build` pass. Checked in Chromium (dev server, guest): preview, import, Journal rendering, second-run preview.
+- Not deployed.
 
 ## 2026-11-16 — Keyboard canvas manipulation and tear-tool accessibility
 - Completed keyboard canvas accessibility in `Canvas.ts`, `PageView.ts`, and `canvas.css`: visible

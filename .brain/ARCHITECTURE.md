@@ -3,7 +3,7 @@ type: architecture
 title: Jangie's Website — Architecture (v2 3D Journal)
 project: Jangie's Website
 tags: [architecture, 3d-book, neon, r2, cloudflare-pages]
-last_updated: 2026-11-16
+last_updated: 2026-11-28
 ---
 
 # Architecture — v2 Customizable 3D Journal (Dear Days)
@@ -42,6 +42,7 @@ MyJournal/
     audio/paper.ts        CC0 paper sounds
     pwa/install.ts        install button / iOS steps
     util/image.ts         client-side image compression
+    import/               v1.ts (pure v1 backup parser + mapping), V1ImportDialog.ts (Sections → import)
     styles/               tokens, book, canvas, desks, frames, polish, stickers, textures CSS
   api/                    Hono + Better Auth app (used by the Pages Function)
     src/index.ts          routes, owner guards, quota/CAS writes
@@ -56,7 +57,7 @@ MyJournal/
   tests/                  *.test.mjs (Node test runner, linkedom + fake-indexeddb), backend/
   public/                 fonts/, icons/, sounds/, stickers/generated/ (30 PNGs), _headers
   validation/             evidence: previews, HTTP/font checks, sticker generation records
-  legacy/                 v1 app (source for the pending v1 importer). Do not delete.
+  legacy/                 v1 app (reference for the v1 backup format). Do not delete.
 ```
 
 ## The 3D book (CSS 3D, not WebGL)
@@ -163,7 +164,12 @@ GET  /api/account/export           journals + media metadata (frontend adds ZIP 
 GET|PUT /api/account/chibi         the account's chibi look (newest updatedAt wins)
 POST /api/auth/delete-user         password-confirmed account and media deletion
 ```
-v1 import is not implemented yet.
+## v1 import
+Sections → "Import from My Little World…" reads a v1 backup file in the browser (no API route) and adds pages to
+the open book as one undo step; synced journals then upload the new photos and snapshot as usual. Imported
+elements have deterministic IDs `v1-<j|t|g>-<hash(bookId, v1 record id)>-<part>`. A record counts as imported
+while any element with its prefix exists, which makes the import idempotent across runs and devices. Photo
+assets are `v1-photo-<hash(data URL)>`. Page breaks are estimated (see `src/import/v1.ts`).
 
 ## Fonts
 All 33 selectable families plus Noto Sans KR are self-hosted under `public/fonts/` (CSS, WOFF2,

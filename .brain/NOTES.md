@@ -3,7 +3,7 @@ type: notes
 title: Jangie's Website — Notes
 project: Jangie's Website
 tags: [notes]
-last_updated: 2026-11-15
+last_updated: 2026-11-28
 ---
 
 # Notes
@@ -64,7 +64,13 @@ last_updated: 2026-11-15
 ## v1 facts still relevant
 - v1 localStorage keys: `mlw_t` tasks, `mlw_j` journal entries, `mlw_p` prefs, `mlw_g` gallery meta; IndexedDB
   `mlw_db` store `photos` holds blobs. v2 uses `mlw_v2` and never touches `mlw_db`.
-- v1 backup JSON: `{version:1, tasks, journals, prefs, gallery, photos{id: dataURL}}` — the v1 importer reads this.
+- v1 backup JSON: `{version:1, exportedAt, tasks, journals, prefs, gallery, photos{id: dataURL}}` — read by
+  `src/import/v1.ts`. Users get it from v1 Settings → Your Data → Export backup
+  (`my-little-world-backup-YYYY-MM-DD.json`). Record shapes: task `{id, title, date 'YYYY-MM-DD'|'', time 'HH:MM'|'',
+  cat, pri low|medium|high, notes, completed, createdAt}`; entry `{id, title, content, mood emoji, date 'Weekday, Month D, YYYY'}`;
+  gallery `{id, date (the editable polaroid caption), name}`.
+- Test gotcha: never pass a linkedom node to `assert.*` — on failure Node tries to print it and the test run hangs.
+  Objects created inside a `vm` context also fail `assert/strict` deep equality (other prototypes); compare JSON.
 - v1 palette: accent `#f2879e`, cream `#fdf0ee`, dark surface `#231c20` (v2 is neutralized; do not reuse as defaults).
   v1 fonts: Gaegu, Caveat, Nunito, Lora, Playfair Display, Noto Sans KR.
 - Korean title translation: Google gtx endpoint first, MyMemory fallback (`legacy/korean-convert.js`).

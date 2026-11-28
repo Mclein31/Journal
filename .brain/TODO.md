@@ -3,21 +3,26 @@ type: todo-list
 title: Jangie's Website — TODO
 project: Jangie's Website
 tags: [todo]
-last_updated: 2026-11-16
+last_updated: 2026-11-28
 ---
 
 # TODO
 
 The original 12-phase plan is archived in [archive/PLAN_ARCHIVE.md](archive/PLAN_ARCHIVE.md).
-Phases 0–10 are done and deployed; Phase 11 is partly done (deploy done; v1 import and QA open).
+Phases 0–10 are done and deployed; Phase 11 is partly done (deploy done, v1 importer built 2026-11-28 but not deployed; Korean-title decision and QA open).
 Release-check details are in [QA_REPORT.md](QA_REPORT.md).
 
 ## Open
 
 ### Phase 11 — v1 import
-- [ ] Import v1 data: journal entries → Journal pages (text), tasks → Schedule pages, gallery photos →
+- [x] Import v1 data: journal entries → Journal pages (text), tasks → Schedule pages, gallery photos →
   Memories pages as polaroids. Reads the v1 backup JSON (format in [NOTES.md](NOTES.md)); v1 source in `MyJournal/legacy/`.
-- [ ] Decide whether v1's English → Korean title translation returns as a Journal-section option (see DECISIONS "Carried over from v1").
+  *(Done 2026-11-28, not deployed: Sections → "Import from My Little World…" opens `src/import/V1ImportDialog.ts`
+  (pick backup → preview → import as one undo step); pure mapping in `src/import/v1.ts`; idempotent through
+  deterministic per-record element IDs. Verified with `npm test` (206/206, incl. `tests/v1-import.test.mjs` on
+  `tests/fixtures/v1-backup.json`), `npm run typecheck`, `npm run build`, plus a Chromium run of the dialog and a second-run check.)*
+- [ ] **Owner decision**: whether v1's English → Korean title translation returns as a Journal-section option (see DECISIONS "Carried over from v1").
+  The importer keeps titles exactly as v1 saved them (already-translated Korean titles stay Korean) and never translates.
 
 ### Native browser and device QA (consolidated; automated tests simulate DOM/geometry only)
 - [ ] Real iOS Safari + Android Chrome: portrait/landscape, page turns and drag-to-turn, pinch/drag/cancel,
@@ -44,6 +49,23 @@ Release-check details are in [QA_REPORT.md](QA_REPORT.md).
 - [x] `MyJournal/.env.example` comment still says images are served via signed URLs; media actually go through
   authenticated Worker routes with the native R2 binding. *(Done 2026-11-16: verified `PUT`/`GET /api/assets/:id/content` in `MyJournal/api/src/index.ts` and `mediaBlob` in `MyJournal/src/account/api.ts`; updated `MyJournal/.env.example` comment to describe authenticated `/api/assets/:id/content` routes over the native `JOURNAL_FILES` R2 binding.)*
 - [ ] Optional: `/impeccable init` to capture PRODUCT.md for future design work.
+
+## Suggested improvements (research 2026-11-28)
+Found while building the v1 importer; not done.
+- **Device-check the import layout.** Page breaks use an estimate (38 characters per line, 4.4% page height per
+  line, in `src/import/v1.ts`). Chromium desktop fits about 52 characters per line; the narrowest one-page phone
+  view should fit about 40. Check on a real phone with the widest fonts (Gaegu, Nunito) and tune `CHARS_PER_LINE`.
+- **Text inset.** Imported (and newly added) text boxes sit at `x=0`, `w=1`, so text starts on the page edge and
+  crosses the red margin rule. A small inner padding on `.el-text` would help every page, not only imports.
+- **Jump to the imported pages** after import (the book stays on the current spread; only a toast confirms).
+- **Users without an export.** Only the v1 app can read its own storage (`mlw_t`/`mlw_j`/`mlw_g` + IndexedDB
+  `mlw_db`), and Dear Days runs on another origin. If v1 is no longer hosted, a user needs v1 served again
+  on its original origin to press Export backup. Record where v1 was hosted, or add a short help note.
+- **Second entry point.** The importer is only in the Sections panel; the Account dialog could link to it too.
+- **Changed v1 records are not updated on re-import** (a record whose ID is already imported is skipped). Deleted
+  imported records come back on the next import; the preview shows the count first.
+- **Photos linked by URL** (non-`data:` gallery `src`) are skipped as missing, not fetched.
+- **v1 prefs** (theme, dark mode, background) are not mapped; only heading/body fonts carry over.
 
 ## Backlog
 - Up to 3 extra colored bookmark flags.

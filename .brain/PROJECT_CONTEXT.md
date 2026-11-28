@@ -4,7 +4,7 @@ title: Jangie's Website — Project Context
 project: Jangie's Website
 status: live
 tags: [project, journal, 3d-book, pwa, neon, r2]
-last_updated: 2026-11-15
+last_updated: 2026-11-28
 ---
 
 # Jangie's Website (Dear Days) — Project Context
@@ -37,8 +37,9 @@ Default sections: Journal · Schedule · Memories · Notes (users can rename, re
 ## Status (verified 2026-11-15)
 - **Live** at **https://dear-days.pages.dev** (Cloudflare Pages project `dear-days`); the old
   workers.dev address only redirects. Current deployment: Pages `b1197300` (2026-11-06, email codes).
-- Phases 0–10 of the original plan are done and deployed. Remaining: v1 data import, physical
-  device/native browser QA, and full accessibility sign-off. See [TODO.md](TODO.md).
+- Phases 0–10 of the original plan are done and deployed. The v1 data importer is built (2026-11-28) but not
+  deployed. Remaining: the Korean-title decision, physical device/native browser QA, and full accessibility
+  sign-off. See [TODO.md](TODO.md).
 - 180 frontend/storage/font/service-worker tests pass (`npm test`, re-run 2026-11-15).
 - Repo: `https://github.com/Mclein31/Journal.git` (`main`); last code commit 2026-11-06,
   last brain commit 2026-11-11 (FLOW.json project map).

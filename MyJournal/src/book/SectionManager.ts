@@ -1,6 +1,7 @@
 /* Section manager: rename, recolor, change icon, reorder, add, delete. Native <dialog> (Esc closes). */
 import { uid, type BookDoc, type Section } from '../state/schema';
 import { getDoc, update } from '../state/store';
+import { openV1Import } from '../import/V1ImportDialog';
 
 const PAGES_PER_NEW_SECTION = 2;
 
@@ -13,6 +14,7 @@ export function openSectionManager(): void {
       <header class="panel-head"><h2>Sections</h2><button class="icon-btn" value="close" aria-label="Close">✕</button></header>
       <ol class="sec-list"></ol>
       <button type="button" class="btn-soft" data-act="add">＋ Add section</button>
+      <button type="button" class="btn-soft sec-import" data-act="import-v1">Import from My Little World…</button>
     </form>`;
   document.body.appendChild(dlg);
   const list = dlg.querySelector<HTMLOListElement>('.sec-list')!;
@@ -63,6 +65,7 @@ export function openSectionManager(): void {
   }
 
   dlg.querySelector('[data-act="add"]')!.addEventListener('click', () => { addSection(); draw(); });
+  dlg.querySelector('[data-act="import-v1"]')!.addEventListener('click', () => { dlg.close(); openV1Import(); });
   dlg.addEventListener('close', () => dlg.remove());
   draw();
   dlg.showModal();

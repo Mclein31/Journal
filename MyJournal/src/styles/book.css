@@ -360,6 +360,18 @@
 .panel-head h2 { margin: 0; font-family: var(--font-display); font-size: 1.5rem; }
 .sec-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .sec-row { display: grid; grid-template-columns: 40px 1fr 40px repeat(3, 34px); gap: 6px; align-items: center; }
+.sec-import { font-weight: 600; box-shadow: none; border: 1px solid var(--border, #e4e1dc); }
+/* v1 (My Little World) import */
+.v1-steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; font-size: 13px; line-height: 1.5; }
+.v1-steps code { font-size: 12px; overflow-wrap: anywhere; }
+.v1-pick { justify-self: start; }
+.v1-preview:empty { display: none; }
+.v1-preview { display: grid; gap: 6px; }
+.v1-preview p { margin: 0; }
+.v1-counts { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 13px; font-weight: 700; }
+.v1-preview[role='alert'] p { color: var(--danger, #9b3b3b); }
+.v1-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.v1-actions .btn-primary:disabled { opacity: .45; }
 .sec-row input {
   min-width: 0;
   height: 36px;

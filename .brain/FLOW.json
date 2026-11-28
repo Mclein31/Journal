@@ -226,6 +226,38 @@
       "layer": "backend",
       "detail": "Asset creation is refused with 413 once the account hits 500 MB or 5000 files.",
       "file": "MyJournal/api/src/index.ts"
+    },
+    {
+      "id": "ui.sections",
+      "label": "Section manager",
+      "kind": "component",
+      "layer": "frontend",
+      "detail": "Dialog to rename, recolor, reorder, add or delete sections, and to start the v1 import.",
+      "file": "MyJournal/src/book/SectionManager.ts"
+    },
+    {
+      "id": "ui.import",
+      "label": "v1 import dialog",
+      "kind": "screen",
+      "layer": "frontend",
+      "detail": "Picks a My Little World backup, previews what will be added, stores its photos and imports it as one undo step.",
+      "file": "MyJournal/src/import/V1ImportDialog.ts"
+    },
+    {
+      "id": "import.v1",
+      "label": "v1 backup mapper",
+      "kind": "component",
+      "layer": "frontend",
+      "detail": "Parses a v1 backup and maps entries, tasks and photos to Journal, Schedule and Memories pages, skipping records already imported.",
+      "file": "MyJournal/src/import/v1.ts"
+    },
+    {
+      "id": "dec.v1new",
+      "label": "Anything new to add?",
+      "kind": "decision",
+      "layer": "frontend",
+      "detail": "The import button is enabled only if the backup holds records or photos that can be added and are not already in the book.",
+      "file": "MyJournal/src/import/V1ImportDialog.ts"
     }
   ],
   "edges": [
@@ -453,6 +485,46 @@
       "from": "dec.quota",
       "to": "sync.cloud",
       "label": "no: 413"
+    },
+    {
+      "from": "ui.book",
+      "to": "ui.sections",
+      "label": "opens"
+    },
+    {
+      "from": "ui.sections",
+      "to": "state.store",
+      "label": "edits"
+    },
+    {
+      "from": "ui.sections",
+      "to": "ui.import",
+      "label": "opens"
+    },
+    {
+      "from": "ui.import",
+      "to": "import.v1",
+      "label": "parses, previews"
+    },
+    {
+      "from": "import.v1",
+      "to": "dec.v1new",
+      "label": "returns summary"
+    },
+    {
+      "from": "dec.v1new",
+      "to": "state.store",
+      "label": "yes: on Import"
+    },
+    {
+      "from": "dec.v1new",
+      "to": "ui.import",
+      "label": "no: says so"
+    },
+    {
+      "from": "ui.import",
+      "to": "state.local",
+      "label": "stores photos"
     }
   ],
   "flows": [
@@ -476,7 +548,13 @@
         "ui.boot",
         "dec.session",
         "dec.verified",
-        "ui.book"
+        "ui.book",
+        "ui.sections",
+        "ui.import",
+        "import.v1",
+        "dec.v1new",
+        "state.store",
+        "state.local"
       ]
     },
     {
